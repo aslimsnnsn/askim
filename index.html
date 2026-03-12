@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>aşkım bir şey dicem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(white,#ffd6e7);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+font-family:'Pacifico',cursive;
+}
+
+/* başlıklar */
+
+h1{
+color:#ff4d88;
+font-size:42px;
+margin:10px;
+}
+
+h2{
+color:#ff6fa3;
+margin-bottom:25px;
+}
+
+/* buton */
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:15px;
+margin:10px;
+cursor:pointer;
+font-family:'Pacifico',cursive;
+position:relative;
+z-index:5;
+}
+
+#evet{
+background:#ff6fa3;
+color:white;
+transition:0.3s;
+}
+
+#hayir{
+background:white;
+color:#ff6fa3;
+position:absolute;
+}
+
+/* mesaj */
+
+#mesaj{
+display:none;
+font-size:22px;
+color:#d63384;
+max-width:520px;
+margin-top:20px;
+background:white;
+padding:18px;
+border-radius:12px;
+position:relative;
+z-index:999; /* BUTON ÜSTÜNE ÇIKAR */
+}
+
+/* eheğ */
+
+#eheg{
+position:fixed;
+bottom:20px;
+font-size:30px;
+color:#ff4d88;
+opacity:0;
+transition:.3s;
+z-index:9999;
+}
+
+/* kalpler */
+
+.kalp{
+position:fixed;
+width:28px;
+animation:uc 5s linear forwards;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes uc{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-900px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>aşkım bir şey dicem</h1>
+<h2>nazını yiyim mi</h2>
+
+<div>
+<button id="evet">evet</button>
+<button id="hayir">hayır</button>
+</div>
+
+<div id="mesaj">
+Sen benim bu dünya üzerinde ki en sevdiğim insansın seni çok seviyorum iyi ki varsın iyi ki benimlesin kalbini kırdığım icin özür dilerim öpim mi 💗
+</div>
+
+<div id="eheg">EHEĞ 😌</div>
+
+<script>
+
+const evet=document.getElementById("evet");
+const hayir=document.getElementById("hayir");
+const mesaj=document.getElementById("mesaj");
+const eheg=document.getElementById("eheg");
+
+let boyut=1;
+
+/* sürekli arka plan kalpler */
+
+setInterval(()=>{
+kalpOlustur();
+},800);
+
+/* hayır butonu */
+
+hayir.onclick=function(){
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-80);
+
+hayir.style.left=x+"px";
+hayir.style.top=y+"px";
+
+/* evet büyüsün */
+boyut+=0.15;
+evet.style.transform="scale("+boyut+")";
+
+/* eheğ kısa görün */
+eheg.style.opacity="1";
+
+setTimeout(()=>{
+eheg.style.opacity="0";
+},700);
+
+}
+
+/* evet */
+
+evet.onclick=function(){
+
+mesaj.style.display="block";
+
+/* kalp patlaması */
+for(let i=0;i<50;i++){
+kalpOlustur();
+}
+
+}
+
+/* iphone kalp */
+
+function kalpOlustur(){
+
+let kalp=document.createElement("img");
+
+kalp.src="https://em-content.zobj.net/thumbs/160/apple/354/growing-heart_1f497.png";
+
+kalp.className="kalp";
+
+kalp.style.left=Math.random()*window.innerWidth+"px";
+kalp.style.bottom="-40px";
+
+document.body.appendChild(kalp);
+
+setTimeout(()=>{
+kalp.remove();
+},5000);
+}
+
+</script>
+
+</body>
+</html>
